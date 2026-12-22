@@ -1,0 +1,127 @@
+---
+title: "Quarto + Rチャンク GitHub Actions レンダリングテスト"
+subtitle: "スマホ完結ワークフロー検証：GitHub上でRコードを実行し、グラフ生成〜GitHub Pages公開までを自動化"
+author: "Antigravity Pair Programming"
+date: "2026-12-22"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 9,
+  fig.height = 5,
+  fig.align = "center",
+  dpi = 150
+)
+
+suppressPackageStartupMessages({
+  library(ggplot2)
+  library(dplyr)
+  library(knitr)
+})
+
+font_family <- "Hiragino Sans"
+```
+
+::: {.callout-tip appearance="simple"}
+### ✅ テスト目的
+このページは、ローカルPCを使わずに **GitHub Actions 上で Quarto と R チャンクをレンダリングし、そのまま GitHub Pages にデプロイする** パイプラインの動作確認用テストページです。
+:::
+
+## 1. 実行環境チェック（Rチャンクのライブ実行確認）
+
+以下の出力に `Linux` と最新のレンダリング日時が表示されていれば、GitHub Actions ランナー上で R チャンクが正常に実行されています。
+
+```{r env-check}
+env_info <- data.frame(
+  項目 = c("R バージョン", "実行 OS", "アーキテクチャ", "レンダリング日時 (UTC)"),
+  値 = c(
+    R.version.string,
+    Sys.info()[["sysname"]],
+    Sys.info()[["machine"]],
+    format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z", tz = "UTC")
+  )
+)
+
+knitr::kable(env_info)
+```
+
+## 2. 統計シミュレーションと集計（dplyr + kable）
+
+標準正規分布 $N(\mu = 100, \sigma = 15)$ からグループ別に標本を生成し、要約統計量を算出します。
+
+```{r summary-stats}
+set.seed(2026)
+
+sim_df <- tibble(
+  group = rep(c("Group A (基準)", "Group B (+8効果)"), each = 300),
+  score = c(
+    rnorm(300, mean = 100, sd = 15),
+    rnorm(300, mean = 108, sd = 15)
+  )
+)
+
+summary_tbl <- sim_df |>
+  group_by(group) |>
+  summarise(
+    件数 = n(),
+    平均 = round(mean(score), 2),
+    標準偏差 = round(sd(score), 2),
+    中央値 = round(median(score), 2),
+    最小値 = round(min(score), 2),
+    最大値 = round(max(score), 2),
+    .groups = "drop"
+  )
+
+knitr::kable(summary_tbl)
+```
+
+## 3. ggplot2 によるグラフ描画と日本語フォント確認
+
+```{r ggplot-demo}
+means_df <- sim_df |>
+  group_by(group) |>
+  summarise(mean_score = mean(score), .groups = "drop")
+
+ggplot(sim_df, aes(x = score, fill = group, color = group)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    bins = 30,
+    alpha = 0.35,
+    position = "identity"
+  ) +
+  geom_density(linewidth = 1.1, alpha = 0.15) +
+  geom_vline(
+    data = means_df,
+    aes(xintercept = mean_score, color = group),
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  scale_fill_manual(values = c("#3498db", "#e74c3c")) +
+  scale_color_manual(values = c("#002366", "#c0392b")) +
+  labs(
+    title = "GitHub Actions 上で生成された ggplot2 テストグラフ",
+    subtitle = "R チャンク実行・密度曲線・日本語ラベル表示の動作検証",
+    x = "スコア",
+    y = "確率密度",
+    fill = "グループ",
+    color = "グループ"
+  ) +
+  theme_minimal(base_family = font_family, base_size = 13) +
+  theme(
+    plot.background = element_rect(fill = "#fdf6e3", color = NA),
+    panel.background = element_rect(fill = "#ffffff", color = "#d6cfc2"),
+    plot.title = element_text(color = "#002366", face = "bold"),
+    plot.subtitle = element_text(color = "#34495e"),
+    legend.position = "top"
+  )
+```
+
+## 4. 2標本 t 検定の実行結果
+
+```{r t-test}
+t_res <- t.test(score ~ group, data = sim_df)
+t_res
+```

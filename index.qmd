@@ -101,6 +101,7 @@ format:
 | **02** | **連続変数の確率ゼロ（$P(X=170)=0$）** | 🔗 [**解説ドキュメント (HTML)**](https://chess-r-quarto.github.io/R-scripts/topics/02_continuous_probability_zero/continuous_probability_zero_guide.html) | [アニメーション R](topics/02_continuous_probability_zero/continuous_probability_zero_anim.R) / [GIF](topics/02_continuous_probability_zero/continuous_probability_zero.gif) |
 | **03** | **ポアソン分布と到着間隔（指数分布）** | 🔗 [**解説ドキュメント (HTML)**](https://chess-r-quarto.github.io/R-scripts/topics/03_poisson_distribution/poisson_guide.html) | [アニメーション R](topics/03_poisson_distribution/poisson_animation.R) / [GIF](topics/03_poisson_distribution/poisson_animation.gif) |
 | **04** | **P値（p-value）の本質と仮説検定** | 🔗 [**解説ドキュメント (HTML)**](https://chess-r-quarto.github.io/R-scripts/topics/04_p_value/p_value_guide.html) | [アニメーション R](topics/04_p_value/p_value_anim.R) / [GIF](topics/04_p_value/p_value.gif) |
+| **Test** | **Quarto + Rチャンク GitHub Actions テスト** | 🔗 [**テストページ (HTML)**](https://chess-r-quarto.github.io/R-scripts/topics/test_r_chunk/r_chunk_test.html) | [テストソース QMD](topics/test_r_chunk/r_chunk_test.qmd) |
 
 ---
 

@@ -7,7 +7,12 @@ date: "2026-08-18"
 
 ```{r setup, include=FALSE}
 library(reticulate)
-use_python("/opt/homebrew/Caskroom/miniconda/base/bin/python3", required = TRUE)
+mac_python <- "/opt/homebrew/Caskroom/miniconda/base/bin/python3"
+if (file.exists(mac_python)) {
+  use_python(mac_python, required = TRUE)
+} else if (nzchar(Sys.which("python3"))) {
+  use_python(Sys.which("python3"), required = TRUE)
+}
 ```
 
 ## はじめに：ポアソン分布とは？

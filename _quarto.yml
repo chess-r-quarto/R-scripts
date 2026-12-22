@@ -24,6 +24,8 @@ website:
         menu:
           - text: "③ ポアソン分布 & 指数分布"
             href: topics/03_poisson_distribution/poisson_guide.qmd
+      - text: "🧪 Rチャンクテスト"
+        href: topics/test_r_chunk/r_chunk_test.qmd
     right:
       - icon: github
         href: https://github.com/chess-r-quarto/R-scripts
