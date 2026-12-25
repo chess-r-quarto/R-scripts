@@ -1,0 +1,17 @@
+{
+  "name": "R Tactics — Basic 100",
+  "short_name": "R Tactics",
+  "description": "Lichess-inspired R Basic 100-question code reading tactics trainer optimized for iPhone & iPad.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#161512",
+  "theme_color": "#161512",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

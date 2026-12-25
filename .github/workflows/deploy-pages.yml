@@ -78,6 +78,19 @@ jobs:
           export RETICULATE_PYTHON="$(which python3)"
           quarto render
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: r-quiz/package-lock.json
+
+      - name: Build R Tactics Quiz (TypeScript) into _site/r-quiz
+        working-directory: r-quiz
+        run: |
+          npm ci
+          npm run build
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

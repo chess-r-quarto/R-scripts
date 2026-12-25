@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*.qmd"
+    - "topics/**/*.qmd"
+    - "!r-quiz/**"
 
 website:
   title: "StatQuest Visual Companion"
@@ -24,6 +28,8 @@ website:
         menu:
           - text: "③ ポアソン分布 & 指数分布"
             href: topics/03_poisson_distribution/poisson_guide.qmd
+      - text: "♟️ Rクイズ (Basic 100)"
+        href: https://chess-r-quarto.github.io/R-scripts/r-quiz/
       - text: "🧪 Rチャンクテスト"
         href: topics/test_r_chunk/r_chunk_test.qmd
     right:
